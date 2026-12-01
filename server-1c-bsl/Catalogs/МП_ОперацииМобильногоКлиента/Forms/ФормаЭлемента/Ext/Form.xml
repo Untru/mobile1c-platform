@@ -3,7 +3,7 @@
 	<Title>
 		<v8:item>
 			<v8:lang>ru</v8:lang>
-			<v8:content>Конструктор форм ТСД</v8:content>
+			<v8:content>Сканирование товара (Конструктор форм)</v8:content>
 		</v8:item>
 	</Title>
 	<AutoTitle>false</AutoTitle>
@@ -11,16 +11,19 @@
 		<ChildItems>
 			<Button name="КнопкаШаблонСканирование" id="201">
 				<Type>CommandBarButton</Type>
+				<Representation>PictureAndText</Representation>
 				<CommandName>Form.Command.ЗагрузитьШаблонСканирование</CommandName>
 				<ExtendedTooltip name="КнопкаШаблонСканированиеП" id="202"/>
 			</Button>
 			<Button name="КнопкаСформироватьJSON" id="203">
 				<Type>CommandBarButton</Type>
+				<Representation>PictureAndText</Representation>
 				<CommandName>Form.Command.СформироватьJSONОперации</CommandName>
 				<ExtendedTooltip name="КнопкаСформироватьJSONП" id="204"/>
 			</Button>
 			<Button name="КнопкаСгенерироватьBSL" id="205">
 				<Type>CommandBarButton</Type>
+				<Representation>PictureAndText</Representation>
 				<CommandName>Form.Command.СгенерироватьBSLОтладки</CommandName>
 				<ExtendedTooltip name="КнопкаСгенерироватьBSLП" id="206"/>
 			</Button>
@@ -49,19 +52,20 @@
 								<CommandBar name="КоманднаяПанельЭлементов" id="14">
 									<ExtendedTooltip name="КоманднаяПанельЭлементовП" id="15"/>
 									<ChildItems>
-										<Button name="КнВверх" id="16"><Type>CommandBarButton</Type><CommandName>Form.Command.ПереместитьЭлементВверх</CommandName><ExtendedTooltip name="КнВверхП" id="17"/></Button>
-										<Button name="КнВниз" id="18"><Type>CommandBarButton</Type><CommandName>Form.Command.ПереместитьЭлементВниз</CommandName><ExtendedTooltip name="КнВнизП" id="19"/></Button>
-										<Button name="КнУдалитьЭлемент" id="20"><Type>CommandBarButton</Type><CommandName>Form.Command.УдалитьЭлемент</CommandName><ExtendedTooltip name="КнУдалитьЭлементП" id="21"/></Button>
-										<Button name="КнГруппа" id="22"><Type>CommandBarButton</Type><CommandName>Form.Command.ДобавитьГруппу</CommandName><ExtendedTooltip name="КнГруппаП" id="23"/></Button>
-										<Button name="КнНадпись" id="24"><Type>CommandBarButton</Type><CommandName>Form.Command.ДобавитьНадпись</CommandName><ExtendedTooltip name="КнНадписьП" id="25"/></Button>
+										<Button name="КнВверх" id="16"><Type>CommandBarButton</Type><Representation>Picture</Representation><CommandName>Form.Command.ПереместитьЭлементВверх</CommandName><ExtendedTooltip name="КнВверхП" id="17"/></Button>
+										<Button name="КнВниз" id="18"><Type>CommandBarButton</Type><Representation>Picture</Representation><CommandName>Form.Command.ПереместитьЭлементВниз</CommandName><ExtendedTooltip name="КнВнизП" id="19"/></Button>
+										<Button name="КнУдалитьЭлемент" id="20"><Type>CommandBarButton</Type><Representation>Picture</Representation><CommandName>Form.Command.УдалитьЭлемент</CommandName><ExtendedTooltip name="КнУдалитьЭлементП" id="21"/></Button>
+										<Button name="КнГруппа" id="22"><Type>CommandBarButton</Type><Representation>PictureAndText</Representation><CommandName>Form.Command.ДобавитьГруппу</CommandName><ExtendedTooltip name="КнГруппаП" id="23"/></Button>
+										<Button name="КнНадпись" id="24"><Type>CommandBarButton</Type><Representation>PictureAndText</Representation><CommandName>Form.Command.ДобавитьНадпись</CommandName><ExtendedTooltip name="КнНадписьП" id="25"/></Button>
 										<Popup name="ПодменюДобавить" id="26">
-											<Title><v8:item><v8:lang>ru</v8:lang><v8:content>+ Добавить</v8:content></v8:item></Title>
+											<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Добавить</v8:content></v8:item></Title>
+											<Representation>PictureAndText</Representation>
 											<ExtendedTooltip name="ПодменюДобавитьП" id="27"/>
 											<ChildItems>
-												<Button name="КнДинамическаяТаблица" id="28"><Type>CommandBarButton</Type><CommandName>Form.Command.ДобавитьДинамическуюТаблицу</CommandName><ExtendedTooltip name="КнДинамическаяТаблицаП" id="29"/></Button>
-												<Button name="КнПолеВвода" id="30"><Type>CommandBarButton</Type><CommandName>Form.Command.ДобавитьПолеВвода</CommandName><ExtendedTooltip name="КнПолеВводаП" id="31"/></Button>
-												<Button name="КнТумблер" id="32"><Type>CommandBarButton</Type><CommandName>Form.Command.ДобавитьТумблер</CommandName><ExtendedTooltip name="КнТумблерП" id="33"/></Button>
-												<Button name="КнКнопка" id="34"><Type>CommandBarButton</Type><CommandName>Form.Command.ДобавитьКнопку</CommandName><ExtendedTooltip name="КнКнопкаП" id="35"/></Button>
+												<Button name="КнДинамическаяТаблица" id="28"><Type>CommandBarButton</Type><Representation>PictureAndText</Representation><CommandName>Form.Command.ДобавитьДинамическуюТаблицу</CommandName><ExtendedTooltip name="КнДинамическаяТаблицаП" id="29"/></Button>
+												<Button name="КнПолеВвода" id="30"><Type>CommandBarButton</Type><Representation>PictureAndText</Representation><CommandName>Form.Command.ДобавитьПолеВвода</CommandName><ExtendedTooltip name="КнПолеВводаП" id="31"/></Button>
+												<Button name="КнТумблер" id="32"><Type>CommandBarButton</Type><Representation>PictureAndText</Representation><CommandName>Form.Command.ДобавитьТумблер</CommandName><ExtendedTooltip name="КнТумблерП" id="33"/></Button>
+												<Button name="КнКнопка" id="34"><Type>CommandBarButton</Type><Representation>PictureAndText</Representation><CommandName>Form.Command.ДобавитьКнопку</CommandName><ExtendedTooltip name="КнКнопкаП" id="35"/></Button>
 											</ChildItems>
 										</Popup>
 									</ChildItems>
@@ -115,10 +119,10 @@
 								<CommandBar name="КоманднаяПанельРеквизитов" id="74">
 									<ExtendedTooltip name="КоманднаяПанельРеквизитовП" id="75"/>
 									<ChildItems>
-										<Button name="КнПеренестиНаФорму" id="76"><Type>CommandBarButton</Type><CommandName>Form.Command.ПеренестиРеквизитНаФорму</CommandName><ExtendedTooltip name="КнПеренестиНаФормуП" id="77"/></Button>
-										<Button name="КнУдалитьРеквизит" id="78"><Type>CommandBarButton</Type><CommandName>Form.Command.УдалитьРеквизит</CommandName><ExtendedTooltip name="КнУдалитьРеквизитП" id="79"/></Button>
-										<Button name="КнДобавитьРеквизит" id="80"><Type>CommandBarButton</Type><CommandName>Form.Command.ДобавитьРеквизит</CommandName><ExtendedTooltip name="КнДобавитьРеквизитП" id="81"/></Button>
-										<Button name="КнДобавитьТаблЧасть" id="82"><Type>CommandBarButton</Type><CommandName>Form.Command.ДобавитьТабличнуюЧасть</CommandName><ExtendedTooltip name="КнДобавитьТаблЧастьП" id="83"/></Button>
+										<Button name="КнПеренестиНаФорму" id="76"><Type>CommandBarButton</Type><Representation>Picture</Representation><CommandName>Form.Command.ПеренестиРеквизитНаФорму</CommandName><ExtendedTooltip name="КнПеренестиНаФормуП" id="77"/></Button>
+										<Button name="КнУдалитьРеквизит" id="78"><Type>CommandBarButton</Type><Representation>Picture</Representation><CommandName>Form.Command.УдалитьРеквизит</CommandName><ExtendedTooltip name="КнУдалитьРеквизитП" id="79"/></Button>
+										<Button name="КнДобавитьРеквизит" id="80"><Type>CommandBarButton</Type><Representation>PictureAndText</Representation><CommandName>Form.Command.ДобавитьРеквизит</CommandName><ExtendedTooltip name="КнДобавитьРеквизитП" id="81"/></Button>
+										<Button name="КнДобавитьТаблЧасть" id="82"><Type>CommandBarButton</Type><Representation>PictureAndText</Representation><CommandName>Form.Command.ДобавитьТабличнуюЧасть</CommandName><ExtendedTooltip name="КнДобавитьТаблЧастьП" id="83"/></Button>
 									</ChildItems>
 								</CommandBar>
 								<Table name="ДеревоРеквизитов" id="84">
@@ -207,21 +211,85 @@
 	</Attributes>
 
 	<Commands>
-		<Command name="ЗагрузитьШаблонСканирование" id="1"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Шаблон: Сканирование товара</v8:content></v8:item></Title><Action>ЗагрузитьШаблонСканирование</Action></Command>
-		<Command name="СформироватьJSONОперации" id="2"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сохранить SDUI JSON</v8:content></v8:item></Title><Action>СформироватьJSONОперации</Action></Command>
-		<Command name="СгенерироватьBSLОтладки" id="3"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сгенерировать BSL отладки</v8:content></v8:item></Title><Action>СгенерироватьBSLОтладки</Action></Command>
-		<Command name="ПереместитьЭлементВверх" id="4"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>↑</v8:content></v8:item></Title><Action>ПереместитьЭлементВверх</Action></Command>
-		<Command name="ПереместитьЭлементВниз" id="5"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>↓</v8:content></v8:item></Title><Action>ПереместитьЭлементВниз</Action></Command>
-		<Command name="УдалитьЭлемент" id="6"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>✕</v8:content></v8:item></Title><Action>УдалитьЭлемент</Action></Command>
-		<Command name="ДобавитьГруппу" id="7"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Группа</v8:content></v8:item></Title><Action>ДобавитьГруппу</Action></Command>
-		<Command name="ДобавитьНадпись" id="8"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Надпись</v8:content></v8:item></Title><Action>ДобавитьНадпись</Action></Command>
-		<Command name="ДобавитьДинамическуюТаблицу" id="9"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Динамическая таблица</v8:content></v8:item></Title><Action>ДобавитьДинамическуюТаблицу</Action></Command>
-		<Command name="ДобавитьПолеВвода" id="10"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Поле ввода</v8:content></v8:item></Title><Action>ДобавитьПолеВвода</Action></Command>
-		<Command name="ДобавитьТумблер" id="11"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Тумблер</v8:content></v8:item></Title><Action>ДобавитьТумблер</Action></Command>
-		<Command name="ДобавитьКнопку" id="12"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Кнопка</v8:content></v8:item></Title><Action>ДобавитьКнопку</Action></Command>
-		<Command name="ДобавитьРеквизит" id="13"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>+ Реквизит</v8:content></v8:item></Title><Action>ДобавитьРеквизит</Action></Command>
-		<Command name="ДобавитьТабличнуюЧасть" id="14"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>+ Табличная часть</v8:content></v8:item></Title><Action>ДобавитьТабличнуюЧасть</Action></Command>
-		<Command name="УдалитьРеквизит" id="15"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Удалить</v8:content></v8:item></Title><Action>УдалитьРеквизит</Action></Command>
-		<Command name="ПеренестиРеквизитНаФорму" id="16"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>← На форму</v8:content></v8:item></Title><Action>ПеренестиРеквизитНаФорму</Action></Command>
+		<Command name="ЗагрузитьШаблонСканирование" id="1">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Шаблон: Сканирование</v8:content></v8:item></Title>
+			<Picture><xr:Ref>StdPicture.Refresh</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
+			<Action>ЗагрузитьШаблонСканирование</Action>
+		</Command>
+		<Command name="СформироватьJSONОперации" id="2">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сохранить JSON</v8:content></v8:item></Title>
+			<Picture><xr:Ref>StdPicture.Write</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
+			<Action>СформироватьJSONОперации</Action>
+		</Command>
+		<Command name="СгенерироватьBSLОтладки" id="3">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>BSL отладки</v8:content></v8:item></Title>
+			<Picture><xr:Ref>StdPicture.GenerateReport</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
+			<Action>СгенерироватьBSLОтладки</Action>
+		</Command>
+		<Command name="ПереместитьЭлементВверх" id="4">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Переместить вверх</v8:content></v8:item></Title>
+			<Picture><xr:Ref>StdPicture.MoveUp</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
+			<Action>ПереместитьЭлементВверх</Action>
+		</Command>
+		<Command name="ПереместитьЭлементВниз" id="5">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Переместить вниз</v8:content></v8:item></Title>
+			<Picture><xr:Ref>StdPicture.MoveDown</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
+			<Action>ПереместитьЭлементВниз</Action>
+		</Command>
+		<Command name="УдалитьЭлемент" id="6">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Удалить элемент</v8:content></v8:item></Title>
+			<Picture><xr:Ref>StdPicture.Delete</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
+			<Action>УдалитьЭлемент</Action>
+		</Command>
+		<Command name="ДобавитьГруппу" id="7">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Группа</v8:content></v8:item></Title>
+			<Picture><xr:Ref>StdPicture.CreateFolder</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
+			<Action>ДобавитьГруппу</Action>
+		</Command>
+		<Command name="ДобавитьНадпись" id="8">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Надпись</v8:content></v8:item></Title>
+			<Picture><xr:Ref>StdPicture.Change</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
+			<Action>ДобавитьНадпись</Action>
+		</Command>
+		<Command name="ДобавитьДинамическуюТаблицу" id="9">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Динамическая таблица</v8:content></v8:item></Title>
+			<Picture><xr:Ref>StdPicture.ListViewModeList</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
+			<Action>ДобавитьДинамическуюТаблицу</Action>
+		</Command>
+		<Command name="ДобавитьПолеВвода" id="10">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Поле ввода</v8:content></v8:item></Title>
+			<Picture><xr:Ref>StdPicture.Change</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
+			<Action>ДобавитьПолеВвода</Action>
+		</Command>
+		<Command name="ДобавитьТумблер" id="11">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Тумблер</v8:content></v8:item></Title>
+			<Picture><xr:Ref>StdPicture.CheckAll</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
+			<Action>ДобавитьТумблер</Action>
+		</Command>
+		<Command name="ДобавитьКнопку" id="12">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Кнопка</v8:content></v8:item></Title>
+			<Picture><xr:Ref>StdPicture.GenerateReport</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
+			<Action>ДобавитьКнопку</Action>
+		</Command>
+		<Command name="ДобавитьРеквизит" id="13">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Реквизит</v8:content></v8:item></Title>
+			<Picture><xr:Ref>StdPicture.CreateListItem</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
+			<Action>ДобавитьРеквизит</Action>
+		</Command>
+		<Command name="ДобавитьТабличнуюЧасть" id="14">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Табличная часть</v8:content></v8:item></Title>
+			<Picture><xr:Ref>StdPicture.CreateListItem</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
+			<Action>ДобавитьТабличнуюЧасть</Action>
+		</Command>
+		<Command name="УдалитьРеквизит" id="15">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Удалить реквизит</v8:content></v8:item></Title>
+			<Picture><xr:Ref>StdPicture.Delete</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
+			<Action>УдалитьРеквизит</Action>
+		</Command>
+		<Command name="ПеренестиРеквизитНаФорму" id="16">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Перенести на форму</v8:content></v8:item></Title>
+			<Picture><xr:Ref>StdPicture.MoveLeft</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
+			<Action>ПеренестиРеквизитНаФорму</Action>
+		</Command>
 	</Commands>
 </Form>
