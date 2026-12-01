@@ -1,0 +1,200 @@
+{
+  "format": "Mobile1C-Operation-v1",
+  "code": "receipt_plan",
+  "name": "Приёмка по плану (ПланПриемки → Приемка)",
+  "startForm": "Выбор плана приёмки",
+  "debugMode": false,
+  "beforeStartBsl": "Сессия.Вставить(\"СтатусФильтр\", \"К приёмке\");\nСледующаяФорма = \"Выбор плана приёмки\";",
+  "elementsTree": [
+    {
+      "name": "Выбор плана приёмки",
+      "type": "Форма",
+      "weight": 1,
+      "bgColor": "#FFFFFF",
+      "textColor": "#101828",
+      "fontSize": 22,
+      "bold": true,
+      "hideCaption": false,
+      "swipeTitle": "",
+      "handlerBsl": "// Обработчик ПриОткрытии экрана выбора плана",
+      "queryText": "",
+      "children": [
+        {
+          "name": "Выберите документ ПланПриемки для сканирования",
+          "type": "Надпись",
+          "weight": 1,
+          "bgColor": "#E8F0FE",
+          "textColor": "#174EA6",
+          "fontSize": 13,
+          "bold": false,
+          "hideCaption": true,
+          "swipeTitle": "",
+          "handlerBsl": "",
+          "queryText": "",
+          "children": []
+        },
+        {
+          "name": "СписокПлановПриемки",
+          "type": "ДинамическаяТаблица",
+          "weight": 1,
+          "bgColor": "#FFFFFF",
+          "textColor": "#101828",
+          "fontSize": 14,
+          "bold": false,
+          "hideCaption": false,
+          "swipeTitle": "",
+          "handlerBsl": "Сессия.Вставить(\"ПланПриемки\", ВыбраннаяСтрока.Ссылка);\nСледующаяФорма = \"Сканирование товара\";",
+          "queryText": "ВЫБРАТЬ П.Ссылка, П.Номер, П.Комментарий, П.Статус ИЗ Документ.ПланПриемки КАК П ГДЕ НЕ П.ПометкаУдаления",
+          "children": [
+            {
+              "name": "Документ",
+              "type": "Группа",
+              "weight": 3,
+              "bgColor": "#4A86B8",
+              "textColor": "#FFFFFF",
+              "fontSize": 14,
+              "bold": true,
+              "hideCaption": false,
+              "swipeTitle": "",
+              "handlerBsl": "",
+              "queryText": "",
+              "children": [
+                { "name": "Номер", "type": "Колонка", "weight": 1, "bgColor": "", "textColor": "#101828", "fontSize": 15, "bold": true, "hideCaption": false, "swipeTitle": "", "handlerBsl": "", "queryText": "", "children": [] },
+                { "name": "Комментарий", "type": "Колонка", "weight": 1, "bgColor": "", "textColor": "#667085", "fontSize": 12, "bold": false, "hideCaption": false, "swipeTitle": "", "handlerBsl": "", "queryText": "", "children": [] }
+              ]
+            },
+            {
+              "name": "Статус",
+              "type": "Группа",
+              "weight": 1,
+              "bgColor": "#4A86B8",
+              "textColor": "#FFFFFF",
+              "fontSize": 14,
+              "bold": true,
+              "hideCaption": false,
+              "swipeTitle": "",
+              "handlerBsl": "",
+              "queryText": "",
+              "children": [
+                { "name": "Статус", "type": "Колонка", "weight": 1, "bgColor": "", "textColor": "#137333", "fontSize": 13, "bold": true, "hideCaption": false, "swipeTitle": "", "handlerBsl": "", "queryText": "", "children": [] }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Сканирование товара",
+      "type": "Форма",
+      "weight": 1,
+      "bgColor": "#FFFFFF",
+      "textColor": "#101828",
+      "fontSize": 22,
+      "bold": true,
+      "hideCaption": false,
+      "swipeTitle": "",
+      "handlerBsl": "// Обработчик ПриСканировании (Intent ТСД)\nСтр = НайтиТоварПоШК(Сессия.ПланПриемки, СканДанные);\nЕсли Стр = Неопределено Тогда Ошибка = \"ШК не найден в плане\"; Звук = \"error\"; Вибрация = Истина; Иначе Стр.Факт = Стр.Факт + 1; Звук = \"ok\"; КонецЕсли;",
+      "queryText": "",
+      "children": [
+        { "name": "ПланПриемки", "type": "Поле", "weight": 1, "bgColor": "#EEF2F6", "textColor": "#101828", "fontSize": 14, "bold": true, "hideCaption": false, "swipeTitle": "", "handlerBsl": "", "queryText": "", "children": [] },
+        {
+          "name": "ДинамическаяТаблица",
+          "type": "ДинамическаяТаблица",
+          "weight": 1,
+          "bgColor": "#FFFFFF",
+          "textColor": "#101828",
+          "fontSize": 14,
+          "bold": false,
+          "hideCaption": false,
+          "swipeTitle": "Сбросить",
+          "handlerBsl": "Сессия.Вставить(\"ТекущаяСтрока\", ВыбраннаяСтрока);\nСледующаяФорма = \"Ввод количества\";",
+          "queryText": "ВЫБРАТЬ Т.Номенклатура, Т.Штрихкод, Т.КоличествоПлан КАК План, 0 КАК Факт ИЗ Документ.ПланПриемки.Товары КАК Т ГДЕ Т.Ссылка = &ПланПриемки",
+          "children": [
+            {
+              "name": "Группа 1",
+              "type": "Группа",
+              "weight": 4,
+              "bgColor": "#4A86B8",
+              "textColor": "#FFFFFF",
+              "fontSize": 14,
+              "bold": true,
+              "hideCaption": false,
+              "swipeTitle": "",
+              "handlerBsl": "",
+              "queryText": "",
+              "children": [
+                { "name": "Номенклатура", "type": "Колонка", "weight": 1, "bgColor": "", "textColor": "#101828", "fontSize": 15, "bold": true, "hideCaption": false, "swipeTitle": "", "handlerBsl": "", "queryText": "", "children": [] },
+                { "name": "Штрихкод", "type": "Колонка", "weight": 1, "bgColor": "", "textColor": "#667085", "fontSize": 12, "bold": false, "hideCaption": false, "swipeTitle": "", "handlerBsl": "", "queryText": "", "children": [] }
+              ]
+            },
+            {
+              "name": "Группа 2",
+              "type": "Группа",
+              "weight": 1,
+              "bgColor": "#4A86B8",
+              "textColor": "#FFFFFF",
+              "fontSize": 14,
+              "bold": true,
+              "hideCaption": false,
+              "swipeTitle": "",
+              "handlerBsl": "",
+              "queryText": "",
+              "children": [
+                { "name": "План", "type": "Колонка", "weight": 1, "bgColor": "", "textColor": "#101828", "fontSize": 13, "bold": false, "hideCaption": false, "swipeTitle": "", "handlerBsl": "", "queryText": "", "children": [] },
+                { "name": "Факт", "type": "Колонка", "weight": 1, "bgColor": "", "textColor": "#1B873F", "fontSize": 14, "bold": true, "hideCaption": false, "swipeTitle": "", "handlerBsl": "", "queryText": "", "children": [] }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ЗАВЕРШИТЬ И ОТПРАВИТЬ В 1С",
+          "type": "Кнопка",
+          "weight": 1,
+          "bgColor": "#1B873F",
+          "textColor": "#FFFFFF",
+          "fontSize": 15,
+          "bold": true,
+          "hideCaption": true,
+          "swipeTitle": "",
+          "handlerBsl": "Док = Документы.Приемка.СоздатьДокумент();\nДок.ПланПриемки = Сессия.ПланПриемки;\nДок.Записать(РежимЗаписиДокумента.Проведение);\nСледующаяФорма = \"__MENU__\";",
+          "queryText": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Ввод количества",
+      "type": "Форма",
+      "weight": 1,
+      "bgColor": "#FFFFFF",
+      "textColor": "#101828",
+      "fontSize": 20,
+      "bold": true,
+      "hideCaption": false,
+      "swipeTitle": "",
+      "handlerBsl": "",
+      "queryText": "",
+      "children": [
+        { "name": "Номенклатура", "type": "Надпись", "weight": 1, "bgColor": "", "textColor": "#101828", "fontSize": 20, "bold": true, "hideCaption": true, "swipeTitle": "", "handlerBsl": "", "queryText": "", "children": [] },
+        { "name": "КоличествоФакт", "type": "ПолеВвода", "weight": 1, "bgColor": "#FFFFFF", "textColor": "#101828", "fontSize": 22, "bold": true, "hideCaption": false, "swipeTitle": "", "handlerBsl": "", "queryText": "", "children": [] },
+        { "name": "СОХРАНИТЬ", "type": "Кнопка", "weight": 1, "bgColor": "#1B873F", "textColor": "#FFFFFF", "fontSize": 16, "bold": true, "hideCaption": true, "swipeTitle": "", "handlerBsl": "Сессия.ТекущаяСтрока.Факт = КоличествоФакт;\nСледующаяФорма = \"Сканирование товара\";", "queryText": "", "children": [] }
+      ]
+    }
+  ],
+  "requisites": [
+    { "name": "ПланПриемки", "type": "ДокументСсылка.ПланПриемки" },
+    { "name": "Приемка", "type": "ДокументСсылка.Приемка" },
+    { "name": "Номенклатура", "type": "СправочникСсылка.Номенклатура" },
+    { "name": "Штрихкод", "type": "Строка" },
+    { "name": "КоличествоПлан", "type": "Число" },
+    { "name": "КоличествоФакт", "type": "Число" }
+  ],
+  "commands": [
+    {
+      "name": "ЗавершитьПриемку",
+      "title": "Завершить и провести Приёмку в 1С",
+      "contextMenu": true,
+      "handlerBsl": "МП_ДвижокОпераций.СоздатьДокументПриемкаВ1С(Сессия); СледующаяФорма = \"__MENU__\";"
+    }
+  ]
+}

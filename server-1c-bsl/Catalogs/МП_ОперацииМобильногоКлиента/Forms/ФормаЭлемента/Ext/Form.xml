@@ -1,39 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data/composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data/composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
 	<Title>
 		<v8:item>
 			<v8:lang>ru</v8:lang>
-			<v8:content>Сканирование товара (Конструктор форм)</v8:content>
+			<v8:content>Конструктор операций и форм ТСД</v8:content>
 		</v8:item>
 	</Title>
 	<AutoTitle>false</AutoTitle>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
-			<Button name="КнопкаШаблонСканирование" id="201">
+			<Button name="КнопкаШаблонПриемка" id="201">
 				<Type>CommandBarButton</Type>
 				<Representation>PictureAndText</Representation>
-				<CommandName>Form.Command.ЗагрузитьШаблонСканирование</CommandName>
-				<ExtendedTooltip name="КнопкаШаблонСканированиеП" id="202"/>
+				<CommandName>Form.Command.ЗагрузитьШаблонПриемка</CommandName>
+				<ExtendedTooltip name="КнопкаШаблонПриемкаП" id="202"/>
 			</Button>
-			<Button name="КнопкаСформироватьJSON" id="203">
+			<Button name="КнопкаВыгрузитьJSON" id="203">
 				<Type>CommandBarButton</Type>
 				<Representation>PictureAndText</Representation>
-				<CommandName>Form.Command.СформироватьJSONОперации</CommandName>
-				<ExtendedTooltip name="КнопкаСформироватьJSONП" id="204"/>
+				<CommandName>Form.Command.ВыгрузитьОперациюВJSON</CommandName>
+				<ExtendedTooltip name="КнопкаВыгрузитьJSONП" id="204"/>
 			</Button>
-			<Button name="КнопкаСгенерироватьBSL" id="205">
+			<Button name="КнопкаЗагрузитьJSON" id="205">
+				<Type>CommandBarButton</Type>
+				<Representation>PictureAndText</Representation>
+				<CommandName>Form.Command.ЗагрузитьОперациюИзJSON</CommandName>
+				<ExtendedTooltip name="КнопкаЗагрузитьJSONП" id="206"/>
+			</Button>
+			<Button name="КнопкаСгенерироватьBSL" id="207">
 				<Type>CommandBarButton</Type>
 				<Representation>PictureAndText</Representation>
 				<CommandName>Form.Command.СгенерироватьBSLОтладки</CommandName>
-				<ExtendedTooltip name="КнопкаСгенерироватьBSLП" id="206"/>
+				<ExtendedTooltip name="КнопкаСгенерироватьBSLП" id="208"/>
 			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="BeforeWrite">ПередЗаписью</Event>
 	</Events>
 	<ChildItems>
-		<!-- ВЕРХНЯЯ ПАНЕЛЬ: ДЕРЕВО ЭЛЕМЕНТОВ (СЛЕВА) + РЕКВИЗИТЫ/КОМАНДЫ (СПРАВА) -->
+		<!-- ВЕРХНЯЯ ПАНЕЛЬ: ДЕРЕВО ЭЛЕМЕНТОВ (СЛЕВА) + РЕКВИЗИТЫ/КОМАНДЫ/СВОЙСТВА (СПРАВА) -->
 		<UsualGroup name="ГруппаВерхКонструктора" id="1">
 			<Group>Horizontal</Group>
 			<Representation>None</Representation>
@@ -59,9 +66,9 @@
 										<Button name="КнНадпись" id="24"><Type>CommandBarButton</Type><Representation>PictureAndText</Representation><CommandName>Form.Command.ДобавитьНадпись</CommandName><ExtendedTooltip name="КнНадписьП" id="25"/></Button>
 										<Popup name="ПодменюДобавить" id="26">
 											<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Добавить</v8:content></v8:item></Title>
-											<Representation>PictureAndText</Representation>
 											<ExtendedTooltip name="ПодменюДобавитьП" id="27"/>
 											<ChildItems>
+												<Button name="КнЭкраннаяФорма" id="271"><Type>CommandBarButton</Type><Representation>PictureAndText</Representation><CommandName>Form.Command.ДобавитьЭкраннуюФорму</CommandName><ExtendedTooltip name="КнЭкраннаяФормаП" id="272"/></Button>
 												<Button name="КнДинамическаяТаблица" id="28"><Type>CommandBarButton</Type><Representation>PictureAndText</Representation><CommandName>Form.Command.ДобавитьДинамическуюТаблицу</CommandName><ExtendedTooltip name="КнДинамическаяТаблицаП" id="29"/></Button>
 												<Button name="КнПолеВвода" id="30"><Type>CommandBarButton</Type><Representation>PictureAndText</Representation><CommandName>Form.Command.ДобавитьПолеВвода</CommandName><ExtendedTooltip name="КнПолеВводаП" id="31"/></Button>
 												<Button name="КнТумблер" id="32"><Type>CommandBarButton</Type><Representation>PictureAndText</Representation><CommandName>Form.Command.ДобавитьТумблер</CommandName><ExtendedTooltip name="КнТумблерП" id="33"/></Button>
@@ -84,30 +91,32 @@
 									<Events>
 										<Event name="DragCheck">ДеревоЭлементовПроверкаПеретаскивания</Event>
 										<Event name="Drag">ДеревоЭлементовПеретаскивание</Event>
+										<Event name="OnActivateRow">ДеревоЭлементовПриАктивизацииСтроки</Event>
 										<Event name="OnChange">ДеревоЭлементовПриИзменении</Event>
 									</Events>
 									<ChildItems>
 										<InputField name="ДеревоЭлементовИмя" id="44"><DataPath>ДеревоЭлементов.Имя</DataPath><ContextMenu name="ДеревоЭлементовИмяКМ" id="45"/><ExtendedTooltip name="ДеревоЭлементовИмяП" id="46"/></InputField>
 										<InputField name="ДеревоЭлементовТипЭлемента" id="47"><DataPath>ДеревоЭлементов.ТипЭлемента</DataPath><ReadOnly>true</ReadOnly><ContextMenu name="ДеревоЭлементовТипКМ" id="48"/><ExtendedTooltip name="ДеревоЭлементовТипП" id="49"/></InputField>
-										<InputField name="ДеревоЭлементовШирина" id="50"><DataPath>ДеревоЭлементов.Ширина</DataPath><Width>5</Width><ContextMenu name="ДеревоЭлементовШиринаКМ" id="51"/><ExtendedTooltip name="ДеревоЭлементовШиринаП" id="52"/></InputField>
+										<InputField name="ДеревоЭлементовШирина" id="50"><DataPath>ДеревоЭлементов.Ширина</DataPath><Width>4</Width><ContextMenu name="ДеревоЭлементовШиринаКМ" id="51"/><ExtendedTooltip name="ДеревоЭлементовШиринаП" id="52"/></InputField>
 									</ChildItems>
 								</Table>
 							</ChildItems>
 						</Page>
 						<Page name="СтраницаКомандныйИнтерфейс" id="55">
-							<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Командный интерфейс</v8:content></v8:item></Title>
+							<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Командный интерфейс и JSON</v8:content></v8:item></Title>
 							<ExtendedTooltip name="СтраницаКомандныйИнтерфейсП" id="56"/>
 							<ChildItems>
 								<InputField name="НаименованиеОперации" id="57"><DataPath>Объект.Description</DataPath><ContextMenu name="НаименованиеОперацииКМ" id="58"/><ExtendedTooltip name="НаименованиеОперацииП" id="59"/></InputField>
 								<InputField name="НачальнаяФорма" id="60"><DataPath>Объект.НачальнаяФорма</DataPath><ContextMenu name="НачальнаяФормаКМ" id="61"/><ExtendedTooltip name="НачальнаяФормаП" id="62"/></InputField>
 								<CheckBoxField name="РежимОтладки" id="63"><DataPath>Объект.РежимОтладки</DataPath><CheckBoxType>Auto</CheckBoxType><ContextMenu name="РежимОтладкиКМ" id="64"/><ExtendedTooltip name="РежимОтладкиП" id="65"/></CheckBoxField>
 								<InputField name="ОбработчикПередНачалом" id="66"><DataPath>Объект.ОбработчикПередНачалом</DataPath><MultiLine>true</MultiLine><ContextMenu name="ОбработчикПередНачаломКМ" id="67"/><ExtendedTooltip name="ОбработчикПередНачаломП" id="68"/></InputField>
+								<InputField name="ОписаниеОперацииJSON" id="69"><DataPath>Объект.ОписаниеОперацииJSON</DataPath><MultiLine>true</MultiLine><ContextMenu name="ОписаниеОперацииJSONКМ" id="691"/><ExtendedTooltip name="ОписаниеОперацииJSONП" id="692"/></InputField>
 							</ChildItems>
 						</Page>
 					</ChildItems>
 				</Pages>
 
-				<!-- ПРАВАЯ ЧАСТЬ: РЕКВИЗИТЫ | КОМАНДЫ -->
+				<!-- ПРАВАЯ ЧАСТЬ: РЕКВИЗИТЫ | КОМАНДЫ | СВОЙСТВА И BSL -->
 				<Pages name="СтраницыПраваяПанель" id="70">
 					<PagesRepresentation>TabsOnBottom</PagesRepresentation>
 					<ExtendedTooltip name="СтраницыПраваяПанельП" id="71"/>
@@ -140,6 +149,48 @@
 								</Table>
 							</ChildItems>
 						</Page>
+						<Page name="СтраницаСвойстваИBSL" id="130">
+							<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Свойства, вид и BSL</v8:content></v8:item></Title>
+							<ExtendedTooltip name="СтраницаСвойстваИBSLП" id="131"/>
+							<ChildItems>
+								<UsualGroup name="ГруппаЦветаИШрифт" id="132">
+									<Group>Horizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаЦветаИШрифтП" id="133"/>
+									<ChildItems>
+										<InputField name="ТекЦветФона" id="134"><DataPath>Элементы.ДеревоЭлементов.ТекущиеДанные.ЦветФона</DataPath><Events><Event name="OnChange">СвойствоЭлементаПриИзменении</Event></Events><ContextMenu name="ТекЦветФонаКМ" id="135"/><ExtendedTooltip name="ТекЦветФонаП" id="136"/></InputField>
+										<InputField name="ТекЦветТекста" id="137"><DataPath>Элементы.ДеревоЭлементов.ТекущиеДанные.ЦветТекста</DataPath><Events><Event name="OnChange">СвойствоЭлементаПриИзменении</Event></Events><ContextMenu name="ТекЦветТекстаКМ" id="138"/><ExtendedTooltip name="ТекЦветТекстаП" id="139"/></InputField>
+										<InputField name="ТекРазмерШрифта" id="140"><DataPath>Элементы.ДеревоЭлементов.ТекущиеДанные.РазмерШрифта</DataPath><Width>5</Width><Events><Event name="OnChange">СвойствоЭлементаПриИзменении</Event></Events><ContextMenu name="ТекРазмерШрифтаКМ" id="141"/><ExtendedTooltip name="ТекРазмерШрифтаП" id="142"/></InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаФлагиВида" id="143">
+									<Group>Horizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаФлагиВидаП" id="144"/>
+									<ChildItems>
+										<CheckBoxField name="ТекЖирный" id="145"><DataPath>Элементы.ДеревоЭлементов.ТекущиеДанные.Жирный</DataPath><CheckBoxType>Auto</CheckBoxType><Events><Event name="OnChange">СвойствоЭлементаПриИзменении</Event></Events><ContextMenu name="ТекЖирныйКМ" id="146"/><ExtendedTooltip name="ТекЖирныйП" id="147"/></CheckBoxField>
+										<CheckBoxField name="ТекСкрытьЗаголовок" id="148"><DataPath>Элементы.ДеревоЭлементов.ТекущиеДанные.СкрытьЗаголовок</DataPath><CheckBoxType>Auto</CheckBoxType><Events><Event name="OnChange">СвойствоЭлементаПриИзменении</Event></Events><ContextMenu name="ТекСкрытьЗаголовокКМ" id="149"/><ExtendedTooltip name="ТекСкрытьЗаголовокП" id="150"/></CheckBoxField>
+										<InputField name="ТекСвайпЗаголовок" id="151"><DataPath>Элементы.ДеревоЭлементов.ТекущиеДанные.СвайпЗаголовок</DataPath><Events><Event name="OnChange">СвойствоЭлементаПриИзменении</Event></Events><ContextMenu name="ТекСвайпЗаголовокКМ" id="152"/><ExtendedTooltip name="ТекСвайпЗаголовокП" id="153"/></InputField>
+									</ChildItems>
+								</UsualGroup>
+								<InputField name="ТекОбработчикBSL" id="154">
+									<DataPath>Элементы.ДеревоЭлементов.ТекущиеДанные.ОбработчикBSL</DataPath>
+									<MultiLine>true</MultiLine>
+									<Height>5</Height>
+									<ContextMenu name="ТекОбработчикBSLКМ" id="155"/>
+									<ExtendedTooltip name="ТекОбработчикBSLП" id="156"/>
+								</InputField>
+								<InputField name="ТекТекстЗапроса" id="157">
+									<DataPath>Элементы.ДеревоЭлементов.ТекущиеДанные.ТекстЗапроса</DataPath>
+									<MultiLine>true</MultiLine>
+									<Height>4</Height>
+									<ContextMenu name="ТекТекстЗапросаКМ" id="158"/>
+									<ExtendedTooltip name="ТекТекстЗапросаП" id="159"/>
+								</InputField>
+							</ChildItems>
+						</Page>
 						<Page name="СтраницаКоманды" id="95">
 							<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Команды</v8:content></v8:item></Title>
 							<ExtendedTooltip name="СтраницаКомандыП" id="96"/>
@@ -154,6 +205,7 @@
 										<InputField name="КомандыФормыИмя" id="101"><DataPath>КомандыФормы.ИмяКоманды</DataPath><ContextMenu name="КомандыФормыИмяКМ" id="102"/><ExtendedTooltip name="КомандыФормыИмяП" id="103"/></InputField>
 										<InputField name="КомандыФормыЗаголовок" id="104"><DataPath>КомандыФормы.Заголовок</DataPath><ContextMenu name="КомандыФормыЗаголовокКМ" id="105"/><ExtendedTooltip name="КомандыФормыЗаголовокП" id="106"/></InputField>
 										<CheckBoxField name="КомандыФормыКонтекстноеМеню" id="107"><DataPath>КомандыФормы.ВКонтекстномМеню</DataPath><CheckBoxType>Auto</CheckBoxType><ContextMenu name="КомандыФормыКонтекстноеМенюКМ" id="108"/><ExtendedTooltip name="КомандыФормыКонтекстноеМенюП" id="109"/></CheckBoxField>
+										<InputField name="КомандыФормыОбработчик" id="110"><DataPath>КомандыФормы.ОбработчикBSL</DataPath><ContextMenu name="КомандыФормыОбработчикКМ" id="111"/><ExtendedTooltip name="КомандыФормыОбработчикП" id="112"/></InputField>
 									</ChildItems>
 								</Table>
 							</ChildItems>
@@ -186,6 +238,14 @@
 				<Column name="Имя" id="1"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Элемент</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>100</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
 				<Column name="ТипЭлемента" id="2"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Вид</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>40</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
 				<Column name="Ширина" id="3"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Вес</v8:content></v8:item></Title><Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>2</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Nonnegative</v8:AllowedSign></v8:NumberQualifiers></Type></Column>
+				<Column name="ЦветФона" id="4"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Цвет фона</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>20</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+				<Column name="ЦветТекста" id="5"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Цвет текста</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>20</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+				<Column name="РазмерШрифта" id="6"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Шрифт (px)</v8:content></v8:item></Title><Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>2</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Nonnegative</v8:AllowedSign></v8:NumberQualifiers></Type></Column>
+				<Column name="Жирный" id="7"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Жирный</v8:content></v8:item></Title><Type><v8:Type>xs:boolean</v8:Type></Type></Column>
+				<Column name="СкрытьЗаголовок" id="8"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Без заголовка</v8:content></v8:item></Title><Type><v8:Type>xs:boolean</v8:Type></Type></Column>
+				<Column name="СвайпЗаголовок" id="9"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Свайп влево</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>40</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+				<Column name="ОбработчикBSL" id="10"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Обработчик события (BSL)</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+				<Column name="ТекстЗапроса" id="11"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Запрос 1С (для дин. таблицы)</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
 			</Columns>
 		</Attribute>
 		<Attribute name="ДеревоРеквизитов" id="3">
@@ -203,6 +263,7 @@
 				<Column name="ИмяКоманды" id="1"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Команда</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>64</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
 				<Column name="Заголовок" id="2"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Заголовок</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>100</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
 				<Column name="ВКонтекстномМеню" id="3"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Конт. меню</v8:content></v8:item></Title><Type><v8:Type>xs:boolean</v8:Type></Type></Column>
+				<Column name="ОбработчикBSL" id="4"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Обработчик (BSL)</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
 			</Columns>
 		</Attribute>
 		<Attribute name="HTMLПредпросмотраТСД" id="5">
@@ -211,85 +272,39 @@
 	</Attributes>
 
 	<Commands>
-		<Command name="ЗагрузитьШаблонСканирование" id="1">
-			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Шаблон: Сканирование</v8:content></v8:item></Title>
+		<Command name="ЗагрузитьШаблонПриемка" id="1">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Шаблон: Приёмка по плану</v8:content></v8:item></Title>
 			<Picture><xr:Ref>StdPicture.Refresh</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
-			<Action>ЗагрузитьШаблонСканирование</Action>
+			<Action>ЗагрузитьШаблонПриемка</Action>
 		</Command>
-		<Command name="СформироватьJSONОперации" id="2">
-			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сохранить JSON</v8:content></v8:item></Title>
+		<Command name="ВыгрузитьОперациюВJSON" id="2">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Выгрузить в JSON</v8:content></v8:item></Title>
 			<Picture><xr:Ref>StdPicture.Write</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
-			<Action>СформироватьJSONОперации</Action>
+			<Action>ВыгрузитьОперациюВJSON</Action>
 		</Command>
-		<Command name="СгенерироватьBSLОтладки" id="3">
+		<Command name="ЗагрузитьОперациюИзJSON" id="3">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Загрузить из JSON</v8:content></v8:item></Title>
+			<Picture><xr:Ref>StdPicture.OpenFile</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
+			<Action>ЗагрузитьОперациюИзJSON</Action>
+		</Command>
+		<Command name="СгенерироватьBSLОтладки" id="17">
 			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>BSL отладки</v8:content></v8:item></Title>
 			<Picture><xr:Ref>StdPicture.GenerateReport</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
 			<Action>СгенерироватьBSLОтладки</Action>
 		</Command>
-		<Command name="ПереместитьЭлементВверх" id="4">
-			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Переместить вверх</v8:content></v8:item></Title>
-			<Picture><xr:Ref>StdPicture.MoveUp</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
-			<Action>ПереместитьЭлементВверх</Action>
-		</Command>
-		<Command name="ПереместитьЭлементВниз" id="5">
-			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Переместить вниз</v8:content></v8:item></Title>
-			<Picture><xr:Ref>StdPicture.MoveDown</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
-			<Action>ПереместитьЭлементВниз</Action>
-		</Command>
-		<Command name="УдалитьЭлемент" id="6">
-			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Удалить элемент</v8:content></v8:item></Title>
-			<Picture><xr:Ref>StdPicture.Delete</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
-			<Action>УдалитьЭлемент</Action>
-		</Command>
-		<Command name="ДобавитьГруппу" id="7">
-			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Группа</v8:content></v8:item></Title>
-			<Picture><xr:Ref>StdPicture.CreateFolder</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
-			<Action>ДобавитьГруппу</Action>
-		</Command>
-		<Command name="ДобавитьНадпись" id="8">
-			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Надпись</v8:content></v8:item></Title>
-			<Picture><xr:Ref>StdPicture.Change</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
-			<Action>ДобавитьНадпись</Action>
-		</Command>
-		<Command name="ДобавитьДинамическуюТаблицу" id="9">
-			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Динамическая таблица</v8:content></v8:item></Title>
-			<Picture><xr:Ref>StdPicture.ListViewModeList</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
-			<Action>ДобавитьДинамическуюТаблицу</Action>
-		</Command>
-		<Command name="ДобавитьПолеВвода" id="10">
-			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Поле ввода</v8:content></v8:item></Title>
-			<Picture><xr:Ref>StdPicture.Change</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
-			<Action>ДобавитьПолеВвода</Action>
-		</Command>
-		<Command name="ДобавитьТумблер" id="11">
-			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Тумблер</v8:content></v8:item></Title>
-			<Picture><xr:Ref>StdPicture.CheckAll</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
-			<Action>ДобавитьТумблер</Action>
-		</Command>
-		<Command name="ДобавитьКнопку" id="12">
-			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Кнопка</v8:content></v8:item></Title>
-			<Picture><xr:Ref>StdPicture.GenerateReport</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
-			<Action>ДобавитьКнопку</Action>
-		</Command>
-		<Command name="ДобавитьРеквизит" id="13">
-			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Реквизит</v8:content></v8:item></Title>
-			<Picture><xr:Ref>StdPicture.CreateListItem</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
-			<Action>ДобавитьРеквизит</Action>
-		</Command>
-		<Command name="ДобавитьТабличнуюЧасть" id="14">
-			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Табличная часть</v8:content></v8:item></Title>
-			<Picture><xr:Ref>StdPicture.CreateListItem</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
-			<Action>ДобавитьТабличнуюЧасть</Action>
-		</Command>
-		<Command name="УдалитьРеквизит" id="15">
-			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Удалить реквизит</v8:content></v8:item></Title>
-			<Picture><xr:Ref>StdPicture.Delete</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
-			<Action>УдалитьРеквизит</Action>
-		</Command>
-		<Command name="ПеренестиРеквизитНаФорму" id="16">
-			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Перенести на форму</v8:content></v8:item></Title>
-			<Picture><xr:Ref>StdPicture.MoveLeft</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture>
-			<Action>ПеренестиРеквизитНаФорму</Action>
-		</Command>
+		<Command name="ПереместитьЭлементВверх" id="4"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Вверх</v8:content></v8:item></Title><Picture><xr:Ref>StdPicture.MoveUp</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture><Action>ПереместитьЭлементВверх</Action></Command>
+		<Command name="ПереместитьЭлементВниз" id="5"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Вниз</v8:content></v8:item></Title><Picture><xr:Ref>StdPicture.MoveDown</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture><Action>ПереместитьЭлементВниз</Action></Command>
+		<Command name="УдалитьЭлемент" id="6"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Удалить</v8:content></v8:item></Title><Picture><xr:Ref>StdPicture.Delete</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture><Action>УдалитьЭлемент</Action></Command>
+		<Command name="ДобавитьГруппу" id="7"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Группа</v8:content></v8:item></Title><Picture><xr:Ref>StdPicture.CreateFolder</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture><Action>ДобавитьГруппу</Action></Command>
+		<Command name="ДобавитьНадпись" id="8"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Надпись</v8:content></v8:item></Title><Picture><xr:Ref>StdPicture.Change</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture><Action>ДобавитьНадпись</Action></Command>
+		<Command name="ДобавитьЭкраннуюФорму" id="18"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Экранная форма</v8:content></v8:item></Title><Picture><xr:Ref>StdPicture.CreateListItem</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture><Action>ДобавитьЭкраннуюФорму</Action></Command>
+		<Command name="ДобавитьДинамическуюТаблицу" id="9"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Динамическая таблица</v8:content></v8:item></Title><Picture><xr:Ref>StdPicture.ListViewModeList</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture><Action>ДобавитьДинамическуюТаблицу</Action></Command>
+		<Command name="ДобавитьПолеВвода" id="10"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Поле ввода</v8:content></v8:item></Title><Picture><xr:Ref>StdPicture.Change</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture><Action>ДобавитьПолеВвода</Action></Command>
+		<Command name="ДобавитьТумблер" id="11"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Тумблер</v8:content></v8:item></Title><Picture><xr:Ref>StdPicture.CheckAll</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture><Action>ДобавитьТумблер</Action></Command>
+		<Command name="ДобавитьКнопку" id="12"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Кнопка</v8:content></v8:item></Title><Picture><xr:Ref>StdPicture.GenerateReport</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture><Action>ДобавитьКнопку</Action></Command>
+		<Command name="ДобавитьРеквизит" id="13"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Реквизит</v8:content></v8:item></Title><Picture><xr:Ref>StdPicture.CreateListItem</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture><Action>ДобавитьРеквизит</Action></Command>
+		<Command name="ДобавитьТабличнуюЧасть" id="14"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Табличная часть</v8:content></v8:item></Title><Picture><xr:Ref>StdPicture.CreateListItem</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture><Action>ДобавитьТабличнуюЧасть</Action></Command>
+		<Command name="УдалитьРеквизит" id="15"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Удалить реквизит</v8:content></v8:item></Title><Picture><xr:Ref>StdPicture.Delete</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture><Action>УдалитьРеквизит</Action></Command>
+		<Command name="ПеренестиРеквизитНаФорму" id="16"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Перенести на форму</v8:content></v8:item></Title><Picture><xr:Ref>StdPicture.MoveLeft</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent></Picture><Action>ПеренестиРеквизитНаФорму</Action></Command>
 	</Commands>
 </Form>
