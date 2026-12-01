@@ -1,0 +1,162 @@
+{
+  "code": "inventory",
+  "name": "Инвентаризация (Пересчёт)",
+  "description": "Полная или выборочная инвентаризация товаров на складе с контролем План/Факт",
+  "icon": "clipboard-check",
+  "color": "#1B873F",
+  "version": 1,
+  "debugMode": false,
+  "startForm": "inv_start",
+  "settings": {
+    "pieceByPieceScan": false,
+    "allowManualSelect": true,
+    "autoCreateUnknown": false
+  },
+  "forms": [
+    {
+      "id": "inv_start",
+      "title": "Инвентаризация",
+      "backAction": "exit_to_menu",
+      "widgets": [
+        {
+          "type": "banner",
+          "id": "hint_start",
+          "severity": "info",
+          "text": "Выберите режим пересчёта и склад, затем нажмите «Начать инвентаризацию»."
+        },
+        {
+          "type": "toggle_segmented",
+          "id": "invType",
+          "caption": "Режим пересчёта",
+          "hotkey": "F1",
+          "value": "full",
+          "options": [
+            { "key": "full", "label": "ПОЛНАЯ" },
+            { "key": "selective", "label": "ВЫБОРОЧНАЯ" }
+          ]
+        },
+        {
+          "type": "dropdown",
+          "id": "warehouseId",
+          "caption": "Склад",
+          "dataSource": "warehouses"
+        },
+        {
+          "type": "button",
+          "id": "btn_start_inv",
+          "title": "НАЧАТЬ ИНВЕНТАРИЗАЦИЮ",
+          "style": "primary",
+          "actionId": "start_inventory",
+          "hotkey": "Enter",
+          "pinnedBottom": true
+        }
+      ]
+    },
+    {
+      "id": "inv_scan",
+      "title": "Пересчёт товаров",
+      "backAction": "exit_to_menu",
+      "contextMenu": [
+        { "id": "finish_recount", "title": "Завершить и провести пересчёт" },
+        { "id": "print_summary", "title": "Печать этикетки пересчёта" }
+      ],
+      "widgets": [
+        {
+          "type": "text_input",
+          "id": "manualBarcode",
+          "placeholder": "Сканируйте или введите ШК / КИЗ...",
+          "scanIcon": true,
+          "actionId": "manual_scan"
+        },
+        {
+          "type": "dynamic_table",
+          "id": "goods_list",
+          "dataSource": "inventory_lines",
+          "refreshIntervalSec": 5,
+          "columns": [
+            { "weight": 3, "fields": ["nomenclature", "characteristic"] },
+            { "weight": 1, "fields": ["planLabel", "factLabel"] }
+          ],
+          "onRowClick": "select_item_for_qty",
+          "swipeLeft": {
+            "actionId": "reset_line_fact",
+            "title": "Сбросить",
+            "bgColor": "#C5221F",
+            "textColor": "#FFFFFF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "inv_qty",
+      "title": "Ввод количества",
+      "backAction": "inv_scan",
+      "widgets": [
+        {
+          "type": "label",
+          "id": "lbl_item_name",
+          "field": "selectedItemName",
+          "bold": true,
+          "fontSize": 20,
+          "hideCaption": true
+        },
+        {
+          "type": "label",
+          "id": "lbl_item_char",
+          "field": "selectedItemChar",
+          "fontSize": 14,
+          "color": "#5F6368",
+          "hideCaption": true,
+          "visibleIf": "selectedItemHasChar"
+        },
+        {
+          "type": "label",
+          "id": "lbl_stock",
+          "caption": "Учётный остаток",
+          "field": "selectedItemPlan",
+          "bgColor": "#EEF2F6",
+          "bold": true
+        },
+        {
+          "type": "number_stepper",
+          "id": "qtyInput",
+          "caption": "Фактическое количество",
+          "min": 0,
+          "max": 99999,
+          "step": 1,
+          "autoFocus": true
+        },
+        {
+          "type": "dropdown",
+          "id": "packageId",
+          "caption": "Упаковка",
+          "dataSource": "item_packages"
+        },
+        {
+          "type": "group",
+          "id": "qty_actions",
+          "orientation": "horizontal",
+          "pinnedBottom": true,
+          "children": [
+            {
+              "type": "button",
+              "id": "btn_cancel_qty",
+              "title": "ОТМЕНИТЬ",
+              "style": "secondary",
+              "actionId": "cancel_qty",
+              "hotkey": "Esc"
+            },
+            {
+              "type": "button",
+              "id": "btn_save_qty",
+              "title": "СОХРАНИТЬ",
+              "style": "primary",
+              "actionId": "save_qty",
+              "hotkey": "Enter"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

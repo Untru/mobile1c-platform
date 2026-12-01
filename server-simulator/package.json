@@ -1,0 +1,13 @@
+{
+  "name": "mobile1c-server-simulator",
+  "version": "1.0.0",
+  "description": "Mobile1C Platform — SDUI Server, Visual 1C Constructor, Label Compiler, GS1 Parser & Interactive TSD Emulator",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "code": "picking",
+  "name": "Отбор и отгрузка",
+  "description": "Отбор заказов клиентов с автообновлением списка и отправкой контрагента в стоп-лист по свайпу влево",
+  "icon": "package-check",
+  "color": "#B06000",
+  "version": 1,
+  "debugMode": false,
+  "startForm": "pick_clients",
+  "settings": {
+    "refreshIntervalSec": 5,
+    "ttsGuidance": true
+  },
+  "forms": [
+    {
+      "id": "pick_clients",
+      "title": "Отбор: Клиенты",
+      "backAction": "exit_to_menu",
+      "widgets": [
+        {
+          "type": "banner",
+          "id": "pick_hint",
+          "severity": "info",
+          "text": "Нажмите на клиента для отбора. Свайп влево — отправить контрагента в стоп-лист."
+        },
+        {
+          "type": "dynamic_table",
+          "id": "clients_list",
+          "dataSource": "picking_clients",
+          "refreshIntervalSec": 5,
+          "columns": [
+            { "weight": 3, "fields": ["partnerName", "orderInfo"] },
+            { "weight": 1, "fields": ["linesCount", "statusLabel"] }
+          ],
+          "onRowClick": "open_picking_order",
+          "swipeLeft": {
+            "actionId": "send_to_stoplist",
+            "title": "Стоп-лист",
+            "bgColor": "#C5221F",
+            "textColor": "#FFFFFF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pick_scan",
+      "title": "Отбор товара",
+      "backAction": "pick_clients",
+      "contextMenu": [
+        { "id": "finish_picking", "title": "Завершить отбор и отгрузить" },
+        { "id": "print_shipping_label", "title": "Печать транспортной этикетки" }
+      ],
+      "widgets": [
+        {
+          "type": "banner",
+          "id": "pick_order_banner",
+          "severity": "info",
+          "field": "pickingBanner"
+        },
+        {
+          "type": "text_input",
+          "id": "manualBarcode",
+          "placeholder": "Сканируйте товар или ячейку...",
+          "scanIcon": true,
+          "actionId": "manual_scan"
+        },
+        {
+          "type": "dynamic_table",
+          "id": "pick_lines",
+          "dataSource": "picking_lines",
+          "refreshIntervalSec": 5,
+          "columns": [
+            { "weight": 3, "fields": ["nomenclature", "cellLabel"] },
+            { "weight": 1, "fields": ["planLabel", "factLabel"] }
+          ],
+          "onRowClick": "pick_one_unit"
+        }
+      ]
+    }
+  ]
+}

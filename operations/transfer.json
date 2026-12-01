@@ -1,0 +1,59 @@
+{
+  "code": "transfer",
+  "name": "Перемещение / Размещение",
+  "description": "Адресное размещение и перемещение ТМЦ между ячейками склада",
+  "icon": "arrows-right-left",
+  "color": "#6A1B9A",
+  "version": 1,
+  "debugMode": false,
+  "startForm": "trf_scan",
+  "settings": {
+    "autoSuggestCell": true
+  },
+  "forms": [
+    {
+      "id": "trf_scan",
+      "title": "Размещение по ячейкам",
+      "backAction": "exit_to_menu",
+      "widgets": [
+        {
+          "type": "banner",
+          "id": "trf_hint",
+          "severity": "info",
+          "field": "transferHint"
+        },
+        {
+          "type": "text_input",
+          "id": "manualBarcode",
+          "placeholder": "Сканируйте ШК товара или ячейки (напр. CELL-A01)...",
+          "scanIcon": true,
+          "actionId": "manual_scan"
+        },
+        {
+          "type": "label",
+          "id": "trf_from_cell",
+          "caption": "Текущий товар",
+          "field": "transferItemLabel",
+          "bgColor": "#EEF2F6",
+          "bold": true
+        },
+        {
+          "type": "label",
+          "id": "trf_target_cell",
+          "caption": "Рекомендуемая ячейка",
+          "field": "recommendedCell",
+          "bgColor": "#E6F4EA",
+          "bold": true
+        },
+        {
+          "type": "button",
+          "id": "btn_confirm_transfer",
+          "title": "ПОДТВЕРДИТЬ РАЗМЕЩЕНИЕ",
+          "style": "primary",
+          "actionId": "confirm_transfer",
+          "pinnedBottom": true
+        }
+      ]
+    }
+  ]
+}

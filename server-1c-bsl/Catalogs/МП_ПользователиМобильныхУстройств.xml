@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Catalog uuid="a1000008-0000-4000-8000-000000000008">
+		<InternalInfo>
+			<xr:GeneratedType name="CatalogObject.МП_ПользователиМобильныхУстройств" category="Object">
+				<xr:TypeId>f2000001-0000-4000-8000-000000000001</xr:TypeId>
+				<xr:ValueId>f2000001-0000-4000-8000-000000000002</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="CatalogRef.МП_ПользователиМобильныхУстройств" category="Ref">
+				<xr:TypeId>f2000001-0000-4000-8000-000000000003</xr:TypeId>
+				<xr:ValueId>f2000001-0000-4000-8000-000000000004</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="CatalogSelection.МП_ПользователиМобильныхУстройств" category="Selection">
+				<xr:TypeId>f2000001-0000-4000-8000-000000000005</xr:TypeId>
+				<xr:ValueId>f2000001-0000-4000-8000-000000000006</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="CatalogList.МП_ПользователиМобильныхУстройств" category="List">
+				<xr:TypeId>f2000001-0000-4000-8000-000000000007</xr:TypeId>
+				<xr:ValueId>f2000001-0000-4000-8000-000000000008</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="CatalogManager.МП_ПользователиМобильныхУстройств" category="Manager">
+				<xr:TypeId>f2000001-0000-4000-8000-000000000009</xr:TypeId>
+				<xr:ValueId>f2000001-0000-4000-8000-000000000010</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>МП_ПользователиМобильныхУстройств</Name>
+			<Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Пользователи мобильных устройств (ТСД)</v8:content></v8:item></Synonym>
+			<CodeLength>11</CodeLength>
+			<DescriptionLength>100</DescriptionLength>
+		</Properties>
+		<ChildObjects>
+			<Attribute uuid="d1000001-0000-4000-8000-000000000001">
+				<Properties><Name>Логин</Name><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>50</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Properties>
+			</Attribute>
+			<Attribute uuid="d1000002-0000-4000-8000-000000000002">
+				<Properties><Name>ШтрихкодБейджа</Name><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>64</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Properties>
+			</Attribute>
+			<Attribute uuid="d1000003-0000-4000-8000-000000000003">
+				<Properties><Name>Активен</Name><Type><v8:Type>xs:boolean</v8:Type></Type></Properties>
+			</Attribute>
+		</ChildObjects>
+	</Catalog>
+</MetaDataObject>

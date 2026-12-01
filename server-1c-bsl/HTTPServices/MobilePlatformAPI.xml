@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<HTTPService uuid="a1000006-0000-4000-8000-000000000006">
+		<Properties>
+			<Name>MobilePlatformAPI</Name>
+			<Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Mobile1C API (ТСД)</v8:content></v8:item></Synonym>
+			<RootURL>mobile_platform/v1</RootURL>
+			<ReuseSessions>AutoUse</ReuseSessions>
+			<SessionMaxAge>60</SessionMaxAge>
+		</Properties>
+		<ChildObjects>
+			<URLTemplate uuid="b1000001-0000-4000-8000-000000000001">
+				<Properties><Name>auth</Name><Template>/auth</Template></Properties>
+				<ChildObjects>
+					<Method uuid="c1000001-0000-4000-8000-000000000001">
+						<Properties><Name>POST</Name><HTTPMethod>POST</HTTPMethod><Handler>АвторизацияPOST</Handler></Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
+			<URLTemplate uuid="b1000002-0000-4000-8000-000000000002">
+				<Properties><Name>session_restore</Name><Template>/session/restore</Template></Properties>
+				<ChildObjects>
+					<Method uuid="c1000002-0000-4000-8000-000000000002">
+						<Properties><Name>GET</Name><HTTPMethod>GET</HTTPMethod><Handler>ВосстановлениеСессииGET</Handler></Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
+			<URLTemplate uuid="b1000003-0000-4000-8000-000000000003">
+				<Properties><Name>operation_start</Name><Template>/operation/start</Template></Properties>
+				<ChildObjects>
+					<Method uuid="c1000003-0000-4000-8000-000000000003">
+						<Properties><Name>POST</Name><HTTPMethod>POST</HTTPMethod><Handler>ЗапускОперацииPOST</Handler></Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
+			<URLTemplate uuid="b1000004-0000-4000-8000-000000000004">
+				<Properties><Name>form_event</Name><Template>/form/event</Template></Properties>
+				<ChildObjects>
+					<Method uuid="c1000004-0000-4000-8000-000000000004">
+						<Properties><Name>POST</Name><HTTPMethod>POST</HTTPMethod><Handler>СобытиеФормыPOST</Handler></Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
+			<URLTemplate uuid="b1000005-0000-4000-8000-000000000005">
+				<Properties><Name>config_qr</Name><Template>/config/qr</Template></Properties>
+				<ChildObjects>
+					<Method uuid="c1000005-0000-4000-8000-000000000005">
+						<Properties><Name>GET</Name><HTTPMethod>GET</HTTPMethod><Handler>КонфигурацияQRGET</Handler></Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
+		</ChildObjects>
+	</HTTPService>
+</MetaDataObject>

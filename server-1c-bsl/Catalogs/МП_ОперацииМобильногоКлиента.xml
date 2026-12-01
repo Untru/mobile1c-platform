@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Catalog uuid="a1000009-0000-4000-8000-000000000009">
+		<InternalInfo>
+			<xr:GeneratedType name="CatalogObject.МП_ОперацииМобильногоКлиента" category="Object">
+				<xr:TypeId>f3000001-0000-4000-8000-000000000001</xr:TypeId>
+				<xr:ValueId>f3000001-0000-4000-8000-000000000002</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="CatalogRef.МП_ОперацииМобильногоКлиента" category="Ref">
+				<xr:TypeId>f3000001-0000-4000-8000-000000000003</xr:TypeId>
+				<xr:ValueId>f3000001-0000-4000-8000-000000000004</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="CatalogSelection.МП_ОперацииМобильногоКлиента" category="Selection">
+				<xr:TypeId>f3000001-0000-4000-8000-000000000005</xr:TypeId>
+				<xr:ValueId>f3000001-0000-4000-8000-000000000006</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="CatalogList.МП_ОперацииМобильногоКлиента" category="List">
+				<xr:TypeId>f3000001-0000-4000-8000-000000000007</xr:TypeId>
+				<xr:ValueId>f3000001-0000-4000-8000-000000000008</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="CatalogManager.МП_ОперацииМобильногоКлиента" category="Manager">
+				<xr:TypeId>f3000001-0000-4000-8000-000000000009</xr:TypeId>
+				<xr:ValueId>f3000001-0000-4000-8000-000000000010</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>МП_ОперацииМобильногоКлиента</Name>
+			<Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Операции мобильного клиента (Конструктор ТСД)</v8:content></v8:item></Synonym>
+			<CodeLength>32</CodeLength>
+			<DescriptionLength>120</DescriptionLength>
+			<DefaultObjectForm>Catalog.МП_ОперацииМобильногоКлиента.Form.ФормаЭлемента</DefaultObjectForm>
+		</Properties>
+		<ChildObjects>
+			<Attribute uuid="d2000001-0000-4000-8000-000000000001">
+				<Properties><Name>НачальнаяФорма</Name><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>64</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Properties>
+			</Attribute>
+			<Attribute uuid="d2000002-0000-4000-8000-000000000002">
+				<Properties><Name>РежимОтладки</Name><Type><v8:Type>xs:boolean</v8:Type></Type></Properties>
+			</Attribute>
+			<Attribute uuid="d2000003-0000-4000-8000-000000000003">
+				<Properties><Name>ОписаниеОперацииJSON</Name><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Properties>
+			</Attribute>
+			<Attribute uuid="d2000004-0000-4000-8000-000000000004">
+				<Properties><Name>ОбработчикПередНачалом</Name><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Properties>
+			</Attribute>
+			<TabularSection uuid="d3000001-0000-4000-8000-000000000001">
+				<InternalInfo>
+					<xr:GeneratedType name="CatalogTabularSection.МП_ОперацииМобильногоКлиента.ФормыОперации" category="TabularSection">
+						<xr:TypeId>f3000101-0000-4000-8000-000000000001</xr:TypeId>
+						<xr:ValueId>f3000101-0000-4000-8000-000000000002</xr:ValueId>
+					</xr:GeneratedType>
+					<xr:GeneratedType name="CatalogTabularSectionRow.МП_ОперацииМобильногоКлиента.ФормыОперации" category="TabularSectionRow">
+						<xr:TypeId>f3000101-0000-4000-8000-000000000003</xr:TypeId>
+						<xr:ValueId>f3000101-0000-4000-8000-000000000004</xr:ValueId>
+					</xr:GeneratedType>
+				</InternalInfo>
+				<Properties>
+					<Name>ФормыОперации</Name>
+					<Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Экранные формы операции</v8:content></v8:item></Synonym>
+				</Properties>
+				<ChildObjects>
+					<Attribute uuid="d3000002-0000-4000-8000-000000000002">
+						<Properties><Name>ИдФормы</Name><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>64</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Properties>
+					</Attribute>
+					<Attribute uuid="d3000003-0000-4000-8000-000000000003">
+						<Properties><Name>Заголовок</Name><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>120</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Properties>
+					</Attribute>
+					<Attribute uuid="d3000004-0000-4000-8000-000000000004">
+						<Properties><Name>ДействиеНазад</Name><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>64</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Properties>
+					</Attribute>
+					<Attribute uuid="d3000005-0000-4000-8000-000000000005">
+						<Properties><Name>ОбработчикПриСканировании</Name><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Properties>
+					</Attribute>
+				</ChildObjects>
+			</TabularSection>
+			<TabularSection uuid="d4000001-0000-4000-8000-000000000001">
+				<InternalInfo>
+					<xr:GeneratedType name="CatalogTabularSection.МП_ОперацииМобильногоКлиента.ЭлементыФорм" category="TabularSection">
+						<xr:TypeId>f3000201-0000-4000-8000-000000000001</xr:TypeId>
+						<xr:ValueId>f3000201-0000-4000-8000-000000000002</xr:ValueId>
+					</xr:GeneratedType>
+					<xr:GeneratedType name="CatalogTabularSectionRow.МП_ОперацииМобильногоКлиента.ЭлементыФорм" category="TabularSectionRow">
+						<xr:TypeId>f3000201-0000-4000-8000-000000000003</xr:TypeId>
+						<xr:ValueId>f3000201-0000-4000-8000-000000000004</xr:ValueId>
+					</xr:GeneratedType>
+				</InternalInfo>
+				<Properties>
+					<Name>ЭлементыФорм</Name>
+					<Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Элементы экранных форм (виджеты)</v8:content></v8:item></Synonym>
+				</Properties>
+				<ChildObjects>
+					<Attribute uuid="d4000002-0000-4000-8000-000000000002">
+						<Properties><Name>ИдФормы</Name><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>64</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Properties>
+					</Attribute>
+					<Attribute uuid="d4000003-0000-4000-8000-000000000003">
+						<Properties><Name>ТипЭлемента</Name><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>32</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Properties>
+					</Attribute>
+					<Attribute uuid="d4000004-0000-4000-8000-000000000004">
+						<Properties><Name>ИдЭлемента</Name><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>64</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Properties>
+					</Attribute>
+					<Attribute uuid="d4000005-0000-4000-8000-000000000005">
+						<Properties><Name>Заголовок</Name><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>150</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Properties>
+					</Attribute>
+					<Attribute uuid="d4000006-0000-4000-8000-000000000006">
+						<Properties><Name>ДействиеПриНажатии</Name><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>64</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Properties>
+					</Attribute>
+					<Attribute uuid="d4000007-0000-4000-8000-000000000007">
+						<Properties><Name>СвайпВлевоЗаголовок</Name><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>40</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Properties>
+					</Attribute>
+					<Attribute uuid="d4000008-0000-4000-8000-000000000008">
+						<Properties><Name>ТекстЗапросаИлиКода</Name><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Properties>
+					</Attribute>
+				</ChildObjects>
+			</TabularSection>
+			<Form>ФормаЭлемента</Form>
+		</ChildObjects>
+	</Catalog>
+</MetaDataObject>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<InformationRegister uuid="a1000010-0000-4000-8000-000000000010">
+		<InternalInfo>
+			<xr:GeneratedType name="InformationRegisterRecord.МП_СессииМобильныхУстройств" category="Record">
+				<xr:TypeId>f4000001-0000-4000-8000-000000000001</xr:TypeId>
+				<xr:ValueId>f4000001-0000-4000-8000-000000000002</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterManager.МП_СессииМобильныхУстройств" category="Manager">
+				<xr:TypeId>f4000001-0000-4000-8000-000000000003</xr:TypeId>
+				<xr:ValueId>f4000001-0000-4000-8000-000000000004</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterSelection.МП_СессииМобильныхУстройств" category="Selection">
+				<xr:TypeId>f4000001-0000-4000-8000-000000000005</xr:TypeId>
+				<xr:ValueId>f4000001-0000-4000-8000-000000000006</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterList.МП_СессииМобильныхУстройств" category="List">
+				<xr:TypeId>f4000001-0000-4000-8000-000000000007</xr:TypeId>
+				<xr:ValueId>f4000001-0000-4000-8000-000000000008</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterRecordSet.МП_СессииМобильныхУстройств" category="RecordSet">
+				<xr:TypeId>f4000001-0000-4000-8000-000000000009</xr:TypeId>
+				<xr:ValueId>f4000001-0000-4000-8000-000000000010</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterRecordKey.МП_СессииМобильныхУстройств" category="RecordKey">
+				<xr:TypeId>f4000001-0000-4000-8000-000000000011</xr:TypeId>
+				<xr:ValueId>f4000001-0000-4000-8000-000000000012</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterRecordManager.МП_СессииМобильныхУстройств" category="RecordManager">
+				<xr:TypeId>f4000001-0000-4000-8000-000000000013</xr:TypeId>
+				<xr:ValueId>f4000001-0000-4000-8000-000000000014</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>МП_СессииМобильныхУстройств</Name>
+			<Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Сессии мобильных устройств (ТСД)</v8:content></v8:item></Synonym>
+			<InformationRegisterPeriodicity>Nonperiodical</InformationRegisterPeriodicity>
+		</Properties>
+		<ChildObjects>
+			<Dimension uuid="e1000001-0000-4000-8000-000000000001">
+				<Properties><Name>ИдентификаторУстройства</Name><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>64</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Properties>
+			</Dimension>
+			<Resource uuid="e2000001-0000-4000-8000-000000000001">
+				<Properties><Name>ИдентификаторСессии</Name><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>64</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Properties>
+			</Resource>
+			<Resource uuid="e2000002-0000-4000-8000-000000000002">
+				<Properties><Name>ТекущаяФорма</Name><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>64</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Properties>
+			</Resource>
+			<Resource uuid="e2000003-0000-4000-8000-000000000003">
+				<Properties><Name>СериализованноеСостояние</Name><Type><v8:Type>v8:ValueStorage</v8:Type></Type></Properties>
+			</Resource>
+		</ChildObjects>
+	</InformationRegister>
+</MetaDataObject>

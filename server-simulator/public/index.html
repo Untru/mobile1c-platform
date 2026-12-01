@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile1C Platform — Конструктор 1С и Эмулятор ТСД</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-badge">1С</span>
+      <div>
+        <h1>Mobile1C Platform</h1>
+        <p>Конструктор мобильных рабочих мест (Server-Driven UI) + Эмулятор ТСД</p>
+      </div>
+    </div>
+    <div class="header-tabs" id="mainTabs">
+      <button class="tab-btn active" data-tab="constructor">Конструктор операций</button>
+      <button class="tab-btn" data-tab="docs">Документы 1С и Телеметрия</button>
+      <button class="tab-btn" data-tab="users">Пользователи, Бейджи и QR</button>
+      <button class="tab-btn" data-tab="tools">Этикетки ZPL/TSPL и GS1</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- ЛЕВАЯ ПАНЕЛЬ: КОНСТРУКТОР 1С / УПРАВЛЕНИЕ -->
+    <section class="panel-left">
+      <!-- TAB 1: КОНСТРУКТОР -->
+      <div class="tab-pane active" id="tab-constructor">
+        <div class="toolbar">
+          <select id="opSelect" class="input"></select>
+          <button id="btnNewOp" class="btn btn-secondary">+ Новая операция</button>
+          <button id="btnSaveOp" class="btn btn-primary">Сохранить версию</button>
+          <button id="btnRollbackOp" class="btn btn-secondary">Откатить версию</button>
+          <button id="btnGenBsl" class="btn btn-secondary">Сгенерировать BSL</button>
+          <button id="btnExportJson" class="btn btn-secondary">Экспорт JSON</button>
+        </div>
+
+        <div class="constructor-grid">
+          <div class="card">
+            <div class="card-title">Формы операции <span id="opVersionBadge" class="pill">v1</span></div>
+            <div id="formList" class="list-stack"></div>
+            <button id="btnAddForm" class="btn btn-small btn-secondary" style="margin-top:8px;width:100%">+ Добавить форму</button>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Виджеты выбранной формы (мгновенное применение на ТСД)</div>
+            <div id="widgetList" class="list-stack"></div>
+            <div class="inline-row" style="margin-top:10px">
+              <select id="newWidgetType" class="input">
+                <option value="banner">Подсказка (banner)</option>
+                <option value="label">Надпись (label)</option>
+                <option value="toggle_segmented">Тумблер (toggle_segmented)</option>
+                <option value="dropdown">Список выбора (dropdown)</option>
+                <option value="text_input">Поле ввода / ШК (text_input)</option>
+                <option value="number_stepper">Количество −/+ (number_stepper)</option>
+                <option value="button">Кнопка действия (button)</option>
+              </select>
+              <button id="btnAddWidget" class="btn btn-primary">+ Добавить</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="bslOutputCard" style="display:none;margin-top:12px">
+          <div class="card-title">
+            Сгенерированный модуль отладки 1С (МП_ОтладкаОпераций)
+            <button id="btnCloseBsl" class="btn btn-small btn-secondary">Закрыть</button>
+          </div>
+          <pre id="bslOutput" class="code-box"></pre>
+        </div>
+      </div>
+
+      <!-- TAB 2: ДОКУМЕНТЫ 1С И ТЕЛЕМЕТРИЯ -->
+      <div class="tab-pane" id="tab-docs">
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="card" style="margin-top:12px">
+          <div class="card-title">
+            Проведённые и активные документы в 1С
+            <button id="btnResetStopList" class="btn btn-small btn-secondary">Сбросить стоп-лист партнёров</button>
+          </div>
+          <div id="docsTable"></div>
+        </div>
+        <div class="card" style="margin-top:12px">
+          <div class="card-title">Активные сессии ТСД и лента телеметрии</div>
+          <div id="telemetryLog" class="log-box"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ПОЛЬЗОВАТЕЛИ, БЕЙДЖИ И QR -->
+      <div class="tab-pane" id="tab-users">
+        <div class="card">
+          <div class="card-title">Пользователи мобильных устройств и печать бейджей</div>
+          <div id="usersTable"></div>
+        </div>
+        <div class="card" style="margin-top:12px">
+          <div class="card-title">QR-конфигурация подключения парка ТСД</div>
+          <pre id="qrConfigBox" class="code-box"></pre>
+        </div>
+      </div>
+
+      <!-- TAB 4: ЭТИКЕТКИ И GS1 -->
+      <div class="tab-pane" id="tab-tools">
+        <div class="constructor-grid">
+          <div class="card">
+            <div class="card-title">Компилятор этикеток (ZPL / TSPL / ESC-POS)</div>
+            <div class="form-stack">
+              <input id="lblTitle" class="input" value="Молоко 3.2% Домик в деревне" placeholder="Заголовок" />
+              <input id="lblSub" class="input" value="1 л, тетрапак • Партия B-01" placeholder="Подзаголовок" />
+              <input id="lblBarcode" class="input" value="4607001234567" placeholder="Штрих-код" />
+              <select id="lblFormat" class="input">
+                <option value="ZPL">ZPL (Zebra)</option>
+                <option value="TSPL">TSPL (TSC / Атол)</option>
+                <option value="ESC-POS">ESC/POS (Чековый)</option>
+              </select>
+              <button id="btnCompileLabel" class="btn btn-primary">Скомпилировать шаблон</button>
+            </div>
+            <pre id="lblOutput" class="code-box" style="margin-top:10px"></pre>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Парсер GS1 / DataMatrix («Честный ЗНАК») / RFID</div>
+            <div class="form-stack">
+              <input id="gs1Input" class="input" value="(01)04607001234567(21)XYZ9988(17)270630(10)P-42" />
+              <button id="btnParseGs1" class="btn btn-primary">Разобрать код</button>
+            </div>
+            <pre id="gs1Output" class="code-box" style="margin-top:10px"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПРАВАЯ ПАНЕЛЬ: ЭМУЛЯТОР ПРОМЫШЛЕННОГО ТСД -->
+    <aside class="panel-right">
+      <div class="tsd-controls">
+        <button id="btnThemeToggle" class="btn btn-small btn-secondary">Тема: Светлая</button>
+        <button id="btnWifiToggle" class="btn btn-small btn-primary">Wi-Fi: Online</button>
+        <button id="btnKillApp" class="btn btn-small btn-danger" title="Имитация аварийного закрытия приложения с восстановлением сессии">Kill App</button>
+      </div>
+
+      <div class="tsd-device" id="tsdDevice">
+        <div class="tsd-flash" id="tsdFlash"></div>
+        <div class="tsd-screen" id="tsdScreen"></div>
+        <div class="tsd-toast" id="tsdToast"></div>
+      </div>
+
+      <div class="scanner-pad">
+        <div class="scanner-pad-title">Аппаратный сканер ТСД (быстрая симуляция):</div>
+        <div class="scan-chips">
+          <button class="chip" data-scan="BADGE:USR-001">Бейдж Иванов</button>
+          <button class="chip" data-scan="4607001234567">ШК Молоко</button>
+          <button class="chip" data-scan="4607002222222">ШК Хлеб</button>
+          <button class="chip" data-scan="4607003333333">ШК Сыр</button>
+          <button class="chip" data-scan="(01)04607001234567(21)KIZ1001(17)270630(10)P-42">КИЗ Молоко</button>
+          <button class="chip" data-scan="EPC:E200001722110144189054B1">RFID Молоко</button>
+          <button class="chip" data-scan="CELL-A01">Ячейка A01</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

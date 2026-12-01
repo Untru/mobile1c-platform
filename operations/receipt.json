@@ -1,0 +1,132 @@
+{
+  "code": "receipt",
+  "name": "Приёмка от поставщика",
+  "description": "Приёмка товаров по заказам поставщикам с контролем серий, сроков годности, маркировки и лимита план/факт",
+  "icon": "truck",
+  "color": "#0B57D0",
+  "version": 1,
+  "debugMode": false,
+  "startForm": "rec_orders",
+  "settings": {
+    "forbidOverPlan": true,
+    "autoPlanCell": true,
+    "requireSeries": true
+  },
+  "forms": [
+    {
+      "id": "rec_orders",
+      "title": "Приёмка: Заказы",
+      "backAction": "exit_to_menu",
+      "widgets": [
+        {
+          "type": "banner",
+          "id": "rec_hint",
+          "severity": "info",
+          "text": "Выберите заказ поставщику для начала приёмки."
+        },
+        {
+          "type": "dynamic_table",
+          "id": "orders_list",
+          "dataSource": "supplier_orders",
+          "refreshIntervalSec": 5,
+          "columns": [
+            { "weight": 3, "fields": ["supplier", "orderNumber"] },
+            { "weight": 1, "fields": ["progressLabel", "gateLabel"] }
+          ],
+          "onRowClick": "open_receipt_order"
+        }
+      ]
+    },
+    {
+      "id": "rec_scan",
+      "title": "Приёмка товара",
+      "backAction": "rec_orders",
+      "contextMenu": [
+        { "id": "finish_receipt", "title": "Провести приходный ордер" },
+        { "id": "print_item_label", "title": "Печать этикетки товара" }
+      ],
+      "widgets": [
+        {
+          "type": "banner",
+          "id": "rec_order_banner",
+          "severity": "info",
+          "field": "receiptBanner"
+        },
+        {
+          "type": "text_input",
+          "id": "manualBarcode",
+          "placeholder": "Сканируйте ШК / DataMatrix КИЗ...",
+          "scanIcon": true,
+          "actionId": "manual_scan"
+        },
+        {
+          "type": "dynamic_table",
+          "id": "rec_lines",
+          "dataSource": "receipt_lines",
+          "refreshIntervalSec": 5,
+          "columns": [
+            { "weight": 3, "fields": ["nomenclature", "seriesInfo"] },
+            { "weight": 1, "fields": ["planLabel", "factLabel"] }
+          ],
+          "onRowClick": "select_receipt_line"
+        }
+      ]
+    },
+    {
+      "id": "rec_qty",
+      "title": "Приёмка: Количество и серия",
+      "backAction": "rec_scan",
+      "widgets": [
+        {
+          "type": "label",
+          "id": "rec_item_name",
+          "field": "selectedItemName",
+          "bold": true,
+          "fontSize": 18,
+          "hideCaption": true
+        },
+        {
+          "type": "label",
+          "id": "rec_plan_info",
+          "caption": "План / Принято",
+          "field": "selectedItemPlan",
+          "bgColor": "#EEF2F6",
+          "bold": true
+        },
+        {
+          "type": "text_input",
+          "id": "seriesBatch",
+          "caption": "Номер партии / Серия",
+          "placeholder": "Авто или введите партию",
+          "visibleIf": "selectedItemUsesSeries"
+        },
+        {
+          "type": "text_input",
+          "id": "seriesExpiry",
+          "caption": "Срок годности (ГГГГ-ММ-ДД)",
+          "placeholder": "2027-06-30",
+          "visibleIf": "selectedItemUsesSeries"
+        },
+        {
+          "type": "number_stepper",
+          "id": "qtyInput",
+          "caption": "Принимаемое количество",
+          "min": 1,
+          "max": 9999,
+          "step": 1,
+          "autoFocus": true
+        },
+        {
+          "type": "group",
+          "id": "rec_qty_actions",
+          "orientation": "horizontal",
+          "pinnedBottom": true,
+          "children": [
+            { "type": "button", "id": "btn_rec_cancel", "title": "ОТМЕНИТЬ", "style": "secondary", "actionId": "cancel_rec_qty" },
+            { "type": "button", "id": "btn_rec_save", "title": "ПРИНЯТЬ", "style": "primary", "actionId": "save_rec_qty" }
+          ]
+        }
+      ]
+    }
+  ]
+}
