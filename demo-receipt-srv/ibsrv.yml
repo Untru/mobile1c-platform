@@ -1,0 +1,17 @@
+server:
+  address: 0.0.0.0
+  port: 8314
+database:
+  path: C:\Users\Pavel\.gemini\antigravity\scratch\mobile1c-platform\demo-receipt-1c
+infobase:
+  id: 2697eabb-e64d-480e-9ace-50f5357a65a6
+  name: demo_receipt
+  distribute-licenses: yes
+  schedule-jobs: allow
+  disable-local-speech-to-text: no
+  access-right-audit-events-recording: no
+http:
+  base: /demo_receipt
+  services:
+    publish-by-default: yes
+    publish-extensions-by-default: yes

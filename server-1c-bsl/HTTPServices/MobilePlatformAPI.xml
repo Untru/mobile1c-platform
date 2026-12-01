@@ -4,9 +4,9 @@
 		<Properties>
 			<Name>MobilePlatformAPI</Name>
 			<Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Mobile1C API (ТСД)</v8:content></v8:item></Synonym>
-			<RootURL>mobile_platform/v1</RootURL>
-			<ReuseSessions>AutoUse</ReuseSessions>
-			<SessionMaxAge>60</SessionMaxAge>
+			<RootURL>mobile_platform</RootURL>
+			<ReuseSessions>DontUse</ReuseSessions>
+			<SessionMaxAge>20</SessionMaxAge>
 		</Properties>
 		<ChildObjects>
 			<URLTemplate uuid="b1000001-0000-4000-8000-000000000001">

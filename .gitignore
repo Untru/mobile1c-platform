@@ -1,5 +1,8 @@
-# 1C local test infobase (binary 1CD and logs)
+# 1C local test infobases (binary 1CD, logs, runtime data)
 test-1c-base/
+demo-receipt-1c/
+demo-receipt-srv/data/
+demo-receipt-srv/*.pid
 *.log
 
 # Android / Gradle build intermediates & local paths

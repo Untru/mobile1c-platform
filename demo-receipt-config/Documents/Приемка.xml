@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Document uuid="22000002-0000-4000-8000-000000000001">
+		<InternalInfo>
+			<xr:GeneratedType name="DocumentObject.Приемка" category="Object"><xr:TypeId>22000002-0000-4000-8000-000000000011</xr:TypeId><xr:ValueId>22000002-0000-4000-8000-000000000012</xr:ValueId></xr:GeneratedType>
+			<xr:GeneratedType name="DocumentRef.Приемка" category="Ref"><xr:TypeId>22000002-0000-4000-8000-000000000013</xr:TypeId><xr:ValueId>22000002-0000-4000-8000-000000000014</xr:ValueId></xr:GeneratedType>
+			<xr:GeneratedType name="DocumentSelection.Приемка" category="Selection"><xr:TypeId>22000002-0000-4000-8000-000000000015</xr:TypeId><xr:ValueId>22000002-0000-4000-8000-000000000016</xr:ValueId></xr:GeneratedType>
+			<xr:GeneratedType name="DocumentList.Приемка" category="List"><xr:TypeId>22000002-0000-4000-8000-000000000017</xr:TypeId><xr:ValueId>22000002-0000-4000-8000-000000000018</xr:ValueId></xr:GeneratedType>
+			<xr:GeneratedType name="DocumentManager.Приемка" category="Manager"><xr:TypeId>22000002-0000-4000-8000-000000000019</xr:TypeId><xr:ValueId>22000002-0000-4000-8000-000000000020</xr:ValueId></xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>Приемка</Name>
+			<Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Приёмка (Факт с ТСД)</v8:content></v8:item></Synonym>
+			<NumberLength>9</NumberLength>
+		</Properties>
+		<ChildObjects>
+			<Attribute uuid="22000002-0000-4000-8000-000000000031">
+				<Properties><Name>ПланПриемки</Name><Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>План приёмки</v8:content></v8:item></Synonym><Type><v8:Type>cfg:DocumentRef.ПланПриемки</v8:Type></Type></Properties>
+			</Attribute>
+			<Attribute uuid="22000002-0000-4000-8000-000000000032">
+				<Properties><Name>Исполнитель</Name><Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Исполнитель</v8:content></v8:item></Synonym><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>100</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Properties>
+			</Attribute>
+			<Attribute uuid="22000002-0000-4000-8000-000000000033">
+				<Properties><Name>Комментарий</Name><Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Комментарий</v8:content></v8:item></Synonym><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>150</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Properties>
+			</Attribute>
+			<TabularSection uuid="22000002-0000-4000-8000-000000000040">
+				<InternalInfo>
+					<xr:GeneratedType name="DocumentTabularSection.Приемка.Товары" category="TabularSection"><xr:TypeId>22000002-0000-4000-8000-000000000041</xr:TypeId><xr:ValueId>22000002-0000-4000-8000-000000000042</xr:ValueId></xr:GeneratedType>
+					<xr:GeneratedType name="DocumentTabularSectionRow.Приемка.Товары" category="TabularSectionRow"><xr:TypeId>22000002-0000-4000-8000-000000000043</xr:TypeId><xr:ValueId>22000002-0000-4000-8000-000000000044</xr:ValueId></xr:GeneratedType>
+				</InternalInfo>
+				<Properties><Name>Товары</Name><Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Товары</v8:content></v8:item></Synonym></Properties>
+				<ChildObjects>
+					<Attribute uuid="22000002-0000-4000-8000-000000000051">
+						<Properties><Name>Номенклатура</Name><Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Номенклатура</v8:content></v8:item></Synonym><Type><v8:Type>cfg:CatalogRef.Номенклатура</v8:Type></Type></Properties>
+					</Attribute>
+					<Attribute uuid="22000002-0000-4000-8000-000000000052">
+						<Properties><Name>Штрихкод</Name><Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Штрихкод</v8:content></v8:item></Synonym><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>64</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Properties>
+					</Attribute>
+					<Attribute uuid="22000002-0000-4000-8000-000000000053">
+						<Properties><Name>КоличествоПлан</Name><Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Количество (План)</v8:content></v8:item></Synonym><Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>15</v8:Digits><v8:FractionDigits>3</v8:FractionDigits><v8:AllowedSign>Nonnegative</v8:AllowedSign></v8:NumberQualifiers></Type></Properties>
+					</Attribute>
+					<Attribute uuid="22000002-0000-4000-8000-000000000054">
+						<Properties><Name>КоличествоФакт</Name><Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Количество (Факт)</v8:content></v8:item></Synonym><Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>15</v8:Digits><v8:FractionDigits>3</v8:FractionDigits><v8:AllowedSign>Nonnegative</v8:AllowedSign></v8:NumberQualifiers></Type></Properties>
+					</Attribute>
+				</ChildObjects>
+			</TabularSection>
+		</ChildObjects>
+	</Document>
+</MetaDataObject>

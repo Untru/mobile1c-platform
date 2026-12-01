@@ -14,13 +14,39 @@ data class QueuedEvent(
     val payloadJson: String
 )
 
+data class AppSettings(
+    val serverUrl: String = DEFAULT_SERVER_URL,
+    val intentsEnabled: Boolean = true,
+    val customIntentAction: String = "",
+    val customIntentExtraKey: String = ""
+) {
+    companion object {
+        const val DEFAULT_SERVER_URL = "http://192.168.1.81:8314/demo_receipt/hs/mobile_platform"
+    }
+}
+
 /**
- * Локальная оффлайн-очередь событий сканирования (Optimistic Scan Queue)
- * + сохранение токена/сессии для мгновенного восстановления экрана после сбоя.
+ * Хранилище настроек (URL базы 1С, параметры Intent-сканера) и локальной оффлайн-очереди.
  */
 class OfflineQueueRepository(context: Context) {
     private val prefs = context.getSharedPreferences("mobile1c_tsd_store", Context.MODE_PRIVATE)
     private val json = Json { ignoreUnknownKeys = true }
+
+    fun saveSettings(s: AppSettings) {
+        prefs.edit()
+            .putString("server_url", s.serverUrl.trim().trimEnd('/'))
+            .putBoolean("intents_enabled", s.intentsEnabled)
+            .putString("custom_intent_action", s.customIntentAction.trim())
+            .putString("custom_intent_extra", s.customIntentExtraKey.trim())
+            .apply()
+    }
+
+    fun loadSettings(): AppSettings = AppSettings(
+        serverUrl = prefs.getString("server_url", AppSettings.DEFAULT_SERVER_URL) ?: AppSettings.DEFAULT_SERVER_URL,
+        intentsEnabled = prefs.getBoolean("intents_enabled", true),
+        customIntentAction = prefs.getString("custom_intent_action", "") ?: "",
+        customIntentExtraKey = prefs.getString("custom_intent_extra", "") ?: ""
+    )
 
     fun saveToken(token: String) = prefs.edit().putString("auth_token", token).apply()
     fun loadToken(): String? = prefs.getString("auth_token", null)
